@@ -1,6 +1,6 @@
 package {
     name = "json_event"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0237 K 事件式转码 (数据格式与安全 / 结构化数据)"
