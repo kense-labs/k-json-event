@@ -1,6 +1,6 @@
 # k-json-event
 
-K0237 · 事件式转码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0237 · 事件式转码 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 流式 JSON 事件令牌化与转码，输出 OBJ/ARR 起止与标量事件序列，使用栈校验定界符配对与最大嵌套深度。
 
@@ -11,7 +11,7 @@ K0237 · 事件式转码 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import json_event;`：
 
 ```sh
-k add kense-labs/k-json-event --version "^0.1.0"
+k add kense-labs/k-json-event --version "^0.1.1"
 k lock
 k audit
 ```
