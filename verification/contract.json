@@ -1,0 +1,8 @@
+{
+  "scope": "流式 JSON 事件令牌化与转码，输出 OBJ/ARR 起止与标量事件序列，使用栈校验定界符配对与最大嵌套深度。",
+  "domain": "覆盖数组与对象嵌套、深度限制、错配定界符与未闭合字符串共 32 组样本。",
+  "mutant": [
+    "if depth > max_depth {",
+    "if depth > max_depth + 16 {"
+  ]
+}

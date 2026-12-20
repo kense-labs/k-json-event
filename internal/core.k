@@ -1,0 +1,11 @@
+namespace core;
+
+import std;
+
+fn is_ws(b: u8) -> bool {
+    return b == 32 || b == 9 || b == 10 || b == 13;
+}
+
+fn is_num_char(b: u8) -> bool {
+    return (b >= 48 && b <= 57) || b == 45 || b == 46;
+}
