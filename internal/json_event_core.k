@@ -1,4 +1,4 @@
-namespace core;
+namespace json_event_core;
 
 import std;
 

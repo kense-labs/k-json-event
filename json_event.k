@@ -1,7 +1,7 @@
 namespace json_event;
 
 import std;
-import .internal.core;
+import .internal.json_event_core;
 
 // Event kinds: 1=OBJ_START 2=OBJ_END 3=ARR_START 4=ARR_END 5=STR 6=NUM 7=LIT
 struct EventStream {
@@ -37,7 +37,7 @@ fn transcode_events(src: const u8[:], max_depth: i64, out: EventStream&) -> i64 
     var p:     i64    = 0;
     while p < src.len {
         let b = src[p];
-        if core::is_ws(b) || b == 44 || b == 58 {
+        if json_event_core::is_ws(b) || b == 44 || b == 58 {
             p += 1;
             continue;
         }
@@ -87,8 +87,8 @@ fn transcode_events(src: const u8[:], max_depth: i64, out: EventStream&) -> i64 
             p += 1;
             next.kinds[next.count] = 5;
             next.count += 1;
-        } else if core::is_num_char(b) {
-            while p < src.len && core::is_num_char(src[p]) {
+        } else if json_event_core::is_num_char(b) {
+            while p < src.len && json_event_core::is_num_char(src[p]) {
                 p += 1;
             }
             next.kinds[next.count] = 6;
