@@ -2,6 +2,14 @@
 
 All notable changes to `k-json-event` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added event kind constants (`EV_OBJ_START`..`EV_LIT`), `event_kind_name`, `count_kind`, and `is_balanced`.
+
+### Changed
+- Avoided temporary `EventStream` copy in `transcode_events` when target stream is empty and added first-byte literal guards.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

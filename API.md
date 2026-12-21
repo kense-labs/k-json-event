@@ -3,8 +3,11 @@
 建议导入名为 `json_event`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-transcode_events(input, options) -> Result
-event_diagnostic(error) -> Diagnostic
+transcode_events(src, max_depth, out) -> i64
+event_kind_name(kind) -> const u8[:]
+count_kind(ev, kind) -> i64
+is_balanced(ev) -> bool
+event_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

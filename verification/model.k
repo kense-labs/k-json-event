@@ -28,6 +28,8 @@ fn main() {
                 let actual = rc == 0;
                 let post = if expected {
                     ev.count == 2 * depth + 1 && ev.max_seen_depth == depth
+                        && json_event::is_balanced(ev)
+                        && json_event::count_kind(ev, json_event::EV_ARR_START) == depth
                 } else {
                     ev.count == 0 && rc != 0
                 };

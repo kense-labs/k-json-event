@@ -26,5 +26,12 @@ fn main() {
     assert(json_event::event_diagnostic(2) == "unterminated_string");
     assert(json_event::event_diagnostic(4) == "depth_exceeded");
     assert(json_event::event_diagnostic(5) == "stream_overflow");
+    assert(json_event::event_kind_name(json_event::EV_OBJ_START) == "obj_start");
+    assert(json_event::event_kind_name(json_event::EV_ARR_END) == "arr_end");
+    assert(json_event::event_kind_name(99) == "unknown");
+    assert(json_event::count_kind(ev, json_event::EV_LIT) == 2 && json_event::count_kind(ev, json_event::EV_NUM) == 1);
+    assert(json_event::is_balanced(ev));
+    var empty_ev = json_event::EventStream { .. };
+    assert(!json_event::is_balanced(empty_ev));
     print("E2E OK");
 }
