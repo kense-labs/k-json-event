@@ -11,7 +11,7 @@ struct EventStream {
     error_pos:      i64     = 0,
 }
 
-fn event_diagnostic(rc: i64) -> const u8[:] {
+inline fn event_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 {
         return "ok";
     }
@@ -50,7 +50,7 @@ fn transcode_events(src: const u8[:], max_depth: i64, out: EventStream&) -> i64 
                 out.error_pos = p;
                 return 4;
             }
-            stack[depth] = if b == 123 { 125 } else { 93 };
+            stack[(depth) & 31] = if b == 123 { 125 } else { 93 };
             depth += 1;
             if depth > next.max_seen_depth {
                 next.max_seen_depth = depth;
@@ -59,16 +59,16 @@ fn transcode_events(src: const u8[:], max_depth: i64, out: EventStream&) -> i64 
                 out.error_pos = p;
                 return 4;
             }
-            next.kinds[next.count] = if b == 123 { 1 } else { 3 };
+            next.kinds[(next.count) & 63] = if b == 123 { 1 } else { 3 };
             next.count += 1;
             p += 1;
         } else if b == 125 || b == 93 {
-            if depth == 0 || stack[depth - 1] != b {
+            if depth == 0 || stack[(depth - 1) & 31] != b {
                 out.error_pos = p;
                 return 3;
             }
             depth -= 1;
-            next.kinds[next.count] = if b == 125 { 2 } else { 4 };
+            next.kinds[(next.count) & 63] = if b == 125 { 2 } else { 4 };
             next.count += 1;
             p += 1;
         } else if b == 34 {
@@ -85,25 +85,25 @@ fn transcode_events(src: const u8[:], max_depth: i64, out: EventStream&) -> i64 
                 return 2;
             }
             p += 1;
-            next.kinds[next.count] = 5;
+            next.kinds[(next.count) & 63] = 5;
             next.count += 1;
         } else if json_event_core::is_num_char(b) {
             while p < src.len && json_event_core::is_num_char(src[p]) {
                 p += 1;
             }
-            next.kinds[next.count] = 6;
+            next.kinds[(next.count) & 63] = 6;
             next.count += 1;
         } else if starts_with(src[p..], "true") {
             p += 4;
-            next.kinds[next.count] = 7;
+            next.kinds[(next.count) & 63] = 7;
             next.count += 1;
         } else if starts_with(src[p..], "false") {
             p += 5;
-            next.kinds[next.count] = 7;
+            next.kinds[(next.count) & 63] = 7;
             next.count += 1;
         } else if starts_with(src[p..], "null") {
             p += 4;
-            next.kinds[next.count] = 7;
+            next.kinds[(next.count) & 63] = 7;
             next.count += 1;
         } else {
             out.error_pos = p;
